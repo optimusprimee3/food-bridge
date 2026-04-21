@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FoodBridge — Bridging Food, Reducing Waste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+:root{--orange:#FF7A00;--orange-light:#FF9A35;--orange-pale:#FFF3E6;--green:#2ECC71;--green-dark:#27AE60;--green-pale:#E8FAF1;--bg:#FDFAF6;--bg2:#FFF8F0;--dark:#1A1208;--mid:#7A6550;--light:#C8B49A;--white:#FFFFFF;--shadow-sm:0 2px 12px rgba(26,18,8,0.08);--shadow-md:0 8px 32px rgba(26,18,8,0.12);--shadow-lg:0 20px 60px rgba(26,18,8,0.16);--radius:20px;--radius-sm:12px;--radius-lg:32px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--dark);line-height:1.6;overflow-x:hidden;}
+h1,h2,h3,h4{font-family:'Fraunces',serif;line-height:1.15;letter-spacing:-0.02em;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+button{cursor:pointer;font-family:'DM Sans',sans-serif;border:none;outline:none;}
+select{appearance:none;-webkit-appearance:none;}
+.container{max-width:1160px;margin:0 auto;padding:0 24px;}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.72s cubic-bezier(.22,1,.36,1),transform 0.72s cubic-bezier(.22,1,.36,1);}
+.reveal.visible{opacity:1;transform:none;}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity 0.72s cubic-bezier(.22,1,.36,1),transform 0.72s cubic-bezier(.22,1,.36,1);}
+.reveal-left.visible{opacity:1;transform:none;}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity 0.72s cubic-bezier(.22,1,.36,1),transform 0.72s cubic-bezier(.22,1,.36,1);}
+.reveal-right.visible{opacity:1;transform:none;}
+
+/* ─── NAVBAR ─── */
+#navbar{position:fixed;top:0;left:0;width:100%;z-index:1000;padding:18px 0;transition:background 0.4s,box-shadow 0.4s,padding 0.4s;}
+#navbar.scrolled{background:rgba(253,250,246,0.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(26,18,8,0.08);padding:12px 0;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;color:var(--dark);cursor:pointer;}
+.nav-logo .logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--orange),var(--orange-light));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.nav-logo span{color:var(--orange);}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none;}
+.nav-links a{font-size:0.9rem;font-weight:500;color:var(--mid);transition:color 0.2s;}
+.nav-links a:hover{color:var(--dark);}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.nav-cta{background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;padding:10px 22px;border-radius:50px;font-size:0.875rem;font-weight:600;box-shadow:0 4px 16px rgba(255,122,0,0.35);transition:transform 0.2s,box-shadow 0.2s;cursor:pointer;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,122,0,0.45);}
+.nav-login-btn{background:transparent;border:1.5px solid rgba(255,122,0,0.4);color:var(--orange);padding:9px 20px;border-radius:50px;font-size:0.875rem;font-weight:600;transition:all 0.2s;cursor:pointer;}
+.nav-login-btn:hover{background:rgba(255,122,0,0.08);}
+
+/* Profile button */
+.nav-profile{display:flex;align-items:center;gap:8px;background:var(--white);border:1.5px solid rgba(26,18,8,0.1);border-radius:50px;padding:5px 14px 5px 5px;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow-sm);}
+.nav-profile:hover{box-shadow:var(--shadow-md);}
+.nav-profile-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;color:#fff;}
+.nav-profile-name{font-size:0.82rem;font-weight:600;color:var(--dark);}
+
+/* Notification bell */
+.nav-notif{position:relative;width:38px;height:38px;background:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1.5px solid rgba(26,18,8,0.08);box-shadow:var(--shadow-sm);transition:all 0.2s;font-size:1rem;}
+.nav-notif:hover{box-shadow:var(--shadow-md);}
+.notif-badge{position:absolute;top:-3px;right:-3px;width:18px;height:18px;background:var(--orange);border-radius:50%;font-size:0.6rem;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);}
+.notif-badge.hidden{display:none;}
+
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;padding:6px;border-radius:8px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px;transition:transform 0.3s,opacity 0.3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;flex-direction:column;background:rgba(253,250,246,0.98);backdrop-filter:blur(20px);padding:24px;gap:8px;border-top:1px solid rgba(26,18,8,0.06);position:absolute;top:100%;left:0;right:0;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:1rem;font-weight:500;color:var(--dark);padding:12px 0;border-bottom:1px solid rgba(26,18,8,0.06);display:block;transition:color 0.2s;}
+.mobile-menu a:hover{color:var(--orange);}
+.mobile-menu .mob-cta-btn{margin-top:12px;text-align:center;width:100%;display:block;padding:12px;border-radius:50px;background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;font-weight:700;font-size:0.95rem;}
+
+/* ─── HERO ─── */
+#hero{min-height:100vh;padding:140px 0 100px;position:relative;overflow:hidden;display:flex;align-items:center;background:linear-gradient(160deg,#FDFAF6 0%,#FFF4E6 50%,#F0FBF4 100%);}
+#hero::before{content:'';position:absolute;top:-120px;right:-120px;width:600px;height:600px;background:radial-gradient(circle,rgba(255,122,0,0.12) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+#hero::after{content:'';position:absolute;bottom:-100px;left:-80px;width:500px;height:500px;background:radial-gradient(circle,rgba(46,204,113,0.10) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,122,0,0.1);border:1px solid rgba(255,122,0,0.25);color:var(--orange);padding:6px 16px 6px 8px;border-radius:50px;font-size:0.8rem;font-weight:600;margin-bottom:28px;letter-spacing:0.04em;text-transform:uppercase;}
+.hero-badge .dot{width:22px;height:22px;background:linear-gradient(135deg,var(--orange),var(--orange-light));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem;}
+.hero-heading{font-size:clamp(2.6rem,5vw,4.2rem);font-weight:900;color:var(--dark);margin-bottom:22px;line-height:1.08;}
+.hero-heading .accent{color:var(--orange);}
+.hero-heading .accent-green{color:var(--green-dark);}
+.hero-sub{font-size:1.15rem;color:var(--mid);margin-bottom:40px;max-width:480px;font-weight:300;line-height:1.7;}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px;}
+.btn-primary{background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;padding:14px 28px;border-radius:50px;font-size:0.95rem;font-weight:600;box-shadow:0 6px 24px rgba(255,122,0,0.38);transition:transform 0.22s,box-shadow 0.22s;display:inline-flex;align-items:center;gap:8px;cursor:pointer;}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(255,122,0,0.48);}
+.btn-green{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;padding:14px 28px;border-radius:50px;font-size:0.95rem;font-weight:600;box-shadow:0 6px 24px rgba(46,204,113,0.35);transition:transform 0.22s,box-shadow 0.22s;display:inline-flex;align-items:center;gap:8px;cursor:pointer;}
+.btn-green:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(46,204,113,0.45);}
+.btn-white{background:#fff;color:var(--orange);padding:16px 36px;border-radius:50px;font-size:1rem;font-weight:700;box-shadow:0 8px 30px rgba(0,0,0,0.2);transition:transform 0.22s,box-shadow 0.22s;display:inline-flex;align-items:center;gap:10px;cursor:pointer;}
+.btn-white:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.28);}
+.hero-trust{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:0.82rem;color:var(--mid);font-weight:500;}
+.trust-item .check{width:20px;height:20px;background:var(--green-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;color:var(--green-dark);flex-shrink:0;}
+.trust-sep{width:4px;height:4px;background:var(--light);border-radius:50%;}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;}
+.hero-card-main{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:28px;width:100%;max-width:380px;position:relative;z-index:2;}
+.hero-card-img{width:100%;height:200px;background:linear-gradient(135deg,#FFE8CC,#FFD4A3);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;margin-bottom:20px;position:relative;overflow:hidden;}
+.hero-card-img::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,122,0,0.08),rgba(46,204,113,0.05));}
+.food-icons{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;position:relative;z-index:1;}
+.food-icon{width:52px;height:52px;background:rgba(255,255,255,0.9);border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.08);font-size:1.5rem;animation:float 3s ease-in-out infinite;}
+.food-icon:nth-child(2){animation-delay:0.4s;}.food-icon:nth-child(3){animation-delay:0.8s;}.food-icon:nth-child(4){animation-delay:1.2s;}.food-icon:nth-child(5){animation-delay:0.6s;}.food-icon:nth-child(6){animation-delay:1s;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.hero-card-title{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;margin-bottom:6px;}
+.hero-card-sub{font-size:0.82rem;color:var(--mid);margin-bottom:18px;}
+.hero-card-meta{display:flex;align-items:center;justify-content:space-between;}
+.hero-card-avatars{display:flex;}
+.hero-avatar{width:30px;height:30px;border-radius:50%;border:2.5px solid #fff;font-size:0.8rem;display:flex;align-items:center;justify-content:center;font-weight:600;color:#fff;margin-left:-10px;}
+.hero-avatar:first-child{margin-left:0;}
+.hero-avatar.a1{background:#FF7A00;}.hero-avatar.a2{background:#2ECC71;}.hero-avatar.a3{background:#3498DB;}
+.hero-card-badge{background:var(--green-pale);color:var(--green-dark);font-size:0.75rem;font-weight:600;padding:5px 12px;border-radius:50px;}
+.float-card{position:absolute;background:var(--white);border-radius:var(--radius-sm);box-shadow:var(--shadow-md);padding:12px 16px;display:flex;align-items:center;gap:10px;z-index:3;animation:floatCard 4s ease-in-out infinite;}
+.float-card-icon{font-size:1.4rem;}
+.float-card-text{font-size:0.78rem;}
+.float-card-text strong{display:block;font-weight:600;color:var(--dark);}
+.float-card-text span{color:var(--mid);}
+.float-card-1{top:-20px;right:-30px;}.float-card-2{bottom:30px;left:-40px;animation-delay:2s;}
+@keyframes floatCard{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-8px) rotate(1deg);}}
+
+/* ─── SECTION LABELS ─── */
+.section-label{display:inline-flex;align-items:center;gap:6px;font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--orange);margin-bottom:14px;}
+.section-label::before{content:'';display:block;width:20px;height:2px;background:var(--orange);border-radius:2px;}
+.section-heading{font-size:clamp(2rem,4vw,3rem);font-weight:900;color:var(--dark);margin-bottom:16px;}
+.section-sub{font-size:1.05rem;color:var(--mid);font-weight:300;max-width:520px;line-height:1.7;}
+.centered{text-align:center;}
+.centered .section-sub{margin:0 auto;}
+.centered .section-label{margin-left:auto;margin-right:auto;}
+
+/* ─── ABOUT ─── */
+#about{padding:120px 0;background:var(--white);position:relative;overflow:hidden;}
+#about::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,122,0,0.2),transparent);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:64px;}
+.about-paragraph{font-size:1rem;color:var(--mid);line-height:1.8;font-weight:300;margin-bottom:16px;}
+.about-paragraph strong{color:var(--dark);font-weight:600;}
+.about-stat-row{display:flex;gap:32px;margin-top:36px;}
+.about-stat-num{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:900;color:var(--orange);line-height:1;margin-bottom:4px;}
+.about-stat-label{font-size:0.82rem;color:var(--mid);font-weight:500;}
+.about-cards-col{display:flex;flex-direction:column;gap:16px;}
+.about-card{background:var(--bg);border-radius:var(--radius);padding:24px;display:flex;align-items:flex-start;gap:18px;box-shadow:var(--shadow-sm);border:1px solid rgba(255,122,0,0.07);transition:transform 0.3s,box-shadow 0.3s;}
+.about-card:hover{transform:translateX(6px);box-shadow:var(--shadow-md);}
+.about-card-icon{width:48px;height:48px;flex-shrink:0;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;}
+.icon-orange{background:rgba(255,122,0,0.12);}.icon-green{background:rgba(46,204,113,0.12);}.icon-blue{background:rgba(52,152,219,0.12);}
+.about-card-title{font-weight:700;font-size:1rem;margin-bottom:4px;color:var(--dark);}
+.about-card-text{font-size:0.875rem;color:var(--mid);line-height:1.6;}
+
+/* ─── HOW IT WORKS ─── */
+#how{padding:120px 0;background:linear-gradient(160deg,var(--bg) 0%,var(--bg2) 100%);}
+.how-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;margin-top:72px;}
+.how-arrow{padding-top:60px;font-size:1.5rem;color:var(--light);display:flex;align-items:center;justify-content:center;width:60px;}
+.how-step{background:var(--white);border-radius:var(--radius-lg);padding:36px 28px;box-shadow:var(--shadow-md);border:1px solid rgba(255,122,0,0.06);position:relative;transition:transform 0.3s,box-shadow 0.3s;text-align:center;}
+.how-step:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);}
+.how-step-num{position:absolute;top:-18px;left:28px;font-family:'Fraunces',serif;font-size:0.85rem;font-weight:700;background:var(--orange);color:#fff;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(255,122,0,0.35);}
+.how-step-icon{font-size:3rem;margin-bottom:20px;display:block;}
+.how-step-title{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;color:var(--dark);margin-bottom:12px;}
+.how-step-text{font-size:0.875rem;color:var(--mid);line-height:1.7;}
+.how-step-tag{display:inline-block;margin-top:18px;font-size:0.75rem;font-weight:600;padding:4px 14px;border-radius:50px;}
+.tag-orange{background:rgba(255,122,0,0.1);color:var(--orange);}.tag-green{background:rgba(46,204,113,0.12);color:var(--green-dark);}.tag-blue{background:rgba(52,152,219,0.12);color:#2980B9;}
+
+/* ─── IMPACT ─── */
+#impact{padding:120px 0;background:linear-gradient(135deg,var(--dark) 0%,#2D1E0A 100%);position:relative;overflow:hidden;}
+#impact::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(255,122,0,0.15) 0%,transparent 60%);pointer-events:none;}
+#impact::after{content:'';position:absolute;bottom:-200px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(46,204,113,0.10) 0%,transparent 60%);pointer-events:none;}
+.impact-inner{position:relative;z-index:1;}
+.impact-heading{font-size:clamp(2rem,4vw,3rem);font-weight:900;color:#fff;margin-bottom:14px;}
+.impact-sub{color:rgba(255,255,255,0.55);font-size:1.05rem;font-weight:300;}
+.impact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;}
+.impact-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.10);border-radius:var(--radius-lg);padding:40px 28px;text-align:center;backdrop-filter:blur(20px);transition:background 0.3s,transform 0.3s;}
+.impact-card:hover{background:rgba(255,255,255,0.09);transform:translateY(-6px);}
+.impact-icon{font-size:2.2rem;margin-bottom:18px;display:block;}
+.impact-num{font-family:'Fraunces',serif;font-size:3rem;font-weight:900;line-height:1;margin-bottom:8px;display:block;}
+.num-orange{color:var(--orange);}.num-green{color:var(--green);}.num-yellow{color:#F1C40F;}.num-blue{color:#5DADE2;}
+.impact-label{font-size:0.9rem;color:rgba(255,255,255,0.55);font-weight:500;}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials{padding:120px 0;background:var(--white);}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:64px;}
+.testimonial-card{background:var(--bg);border-radius:var(--radius-lg);padding:36px 28px;border:1px solid rgba(255,122,0,0.07);box-shadow:var(--shadow-sm);transition:transform 0.3s,box-shadow 0.3s;}
+.testimonial-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-md);}
+.testimonial-quote{font-size:3rem;font-family:'Fraunces',serif;color:var(--orange);line-height:1;margin-bottom:16px;opacity:0.4;}
+.testimonial-text{font-size:0.95rem;color:var(--mid);line-height:1.8;font-weight:300;font-style:italic;margin-bottom:28px;}
+.testimonial-stars{color:#F1C40F;font-size:0.85rem;margin-bottom:20px;letter-spacing:2px;}
+.testimonial-author{display:flex;align-items:center;gap:12px;padding-top:20px;border-top:1px solid rgba(26,18,8,0.08);}
+.testimonial-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;color:#fff;flex-shrink:0;}
+.av1{background:linear-gradient(135deg,#FF7A00,#FF9A35);}.av2{background:linear-gradient(135deg,#2ECC71,#27AE60);}.av3{background:linear-gradient(135deg,#3498DB,#2980B9);}
+.testimonial-name{font-weight:700;font-size:0.9rem;color:var(--dark);}
+.testimonial-role{font-size:0.78rem;color:var(--mid);}
+
+/* ─── CTA BANNER ─── */
+#cta-banner{padding:100px 0;background:linear-gradient(135deg,var(--orange) 0%,#FF9A35 50%,#FF6B00 100%);position:relative;overflow:hidden;}
+#cta-banner::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none;}
+.cta-inner{text-align:center;position:relative;z-index:1;}
+.cta-heading{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:900;color:#fff;margin-bottom:16px;}
+.cta-sub{font-size:1.1rem;color:rgba(255,255,255,0.8);font-weight:300;margin-bottom:40px;}
+
+/* ─── CONTACT ─── */
+#contact{padding:120px 0;background:var(--bg);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;margin-top:64px;}
+.contact-info-item{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;}
+.contact-info-icon{width:52px;height:52px;flex-shrink:0;background:rgba(255,122,0,0.1);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;}
+.contact-info-title{font-weight:700;font-size:0.95rem;color:var(--dark);margin-bottom:4px;}
+.contact-info-text{font-size:0.875rem;color:var(--mid);line-height:1.6;}
+
+/* ─── FORMS ─── */
+.contact-form{background:var(--white);border-radius:var(--radius-lg);padding:40px;box-shadow:var(--shadow-md);}
+.form-group{margin-bottom:18px;}
+.form-label{display:block;font-size:0.84rem;font-weight:600;color:var(--dark);margin-bottom:7px;}
+.form-input,.form-textarea,.form-select{width:100%;background:var(--bg);border:1.5px solid rgba(26,18,8,0.10);border-radius:var(--radius-sm);padding:11px 15px;font-family:'DM Sans',sans-serif;font-size:0.925rem;color:var(--dark);outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,122,0,0.12);}
+.form-textarea{resize:vertical;min-height:110px;}
+.form-input::placeholder,.form-textarea::placeholder{color:var(--light);}
+.form-select{cursor:pointer;}
+.form-submit{width:100%;background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;padding:14px;border-radius:50px;font-size:1rem;font-weight:700;box-shadow:0 6px 24px rgba(255,122,0,0.38);transition:transform 0.22s,box-shadow 0.22s,background 0.3s,opacity 0.2s;letter-spacing:0.02em;}
+.form-submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,122,0,0.45);}
+.form-submit:disabled{opacity:0.7;cursor:not-allowed;}
+.form-success-msg{display:none;background:var(--green-pale);border:1px solid rgba(46,204,113,0.3);border-radius:var(--radius-sm);padding:15px 18px;text-align:center;color:var(--green-dark);font-weight:600;font-size:0.9rem;margin-top:14px;animation:fadeUp 0.4s ease;}
+.form-err-msg{display:none;background:#FFF0EF;border:1px solid rgba(231,76,60,0.25);border-radius:var(--radius-sm);padding:11px 15px;text-align:center;color:#C0392B;font-size:0.84rem;font-weight:600;margin-bottom:14px;animation:fadeUp 0.3s ease;}
+.form-err-msg.show{display:block;}
+.input-err{border-color:#E74C3C !important;box-shadow:0 0 0 3px rgba(231,76,60,0.10) !important;}
+
+/* ─── FOOTER ─── */
+footer{background:var(--dark);padding:80px 0 40px;color:rgba(255,255,255,0.55);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:36px;}
+.footer-desc{font-size:0.875rem;line-height:1.8;color:rgba(255,255,255,0.45);margin-bottom:24px;font-weight:300;}
+.footer-socials{display:flex;gap:10px;}
+.social-btn{width:38px;height:38px;background:rgba(255,255,255,0.08);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:background 0.2s,transform 0.2s;cursor:pointer;}
+.social-btn:hover{background:var(--orange);transform:translateY(-3px);}
+.footer-col-title{font-weight:700;font-size:0.9rem;color:#fff;margin-bottom:18px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a,.footer-links button{font-size:0.875rem;color:rgba(255,255,255,0.45);transition:color 0.2s;background:none;display:inline;padding:0;text-align:left;}
+.footer-links a:hover,.footer-links button:hover{color:var(--orange);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-copy{font-size:0.8rem;}
+.footer-heart{color:var(--orange);}
+
+/* ══════════ MODALS BASE ══════════ */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:2000;background:rgba(26,18,8,0.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto;}
+.modal-overlay.active{display:flex;animation:overlayIn 0.28s ease;}
+@keyframes overlayIn{from{opacity:0;}to{opacity:1;}}
+.modal-box{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);width:100%;max-width:640px;position:relative;margin:auto;animation:modalIn 0.36s cubic-bezier(.22,1,.36,1);}
+.modal-box-wide{max-width:920px;}
+.modal-box-dash{max-width:800px;}
+@keyframes modalIn{from{opacity:0;transform:scale(0.94) translateY(24px);}to{opacity:1;transform:none;}}
+.modal-header{padding:28px 32px 22px;border-bottom:1px solid rgba(26,18,8,0.08);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;position:sticky;top:0;background:var(--white);border-radius:var(--radius-lg) var(--radius-lg) 0 0;z-index:2;}
+.modal-title{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:900;color:var(--dark);}
+.modal-subtitle{font-size:0.84rem;color:var(--mid);margin-top:4px;}
+.modal-close{width:36px;height:36px;border-radius:50%;flex-shrink:0;background:rgba(26,18,8,0.07);display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--mid);transition:background 0.2s,color 0.2s;cursor:pointer;}
+.modal-close:hover{background:rgba(255,122,0,0.12);color:var(--orange);}
+.modal-body{padding:26px 32px 34px;overflow-y:auto;max-height:calc(90vh - 100px);}
+.modal-section-title{font-family:'Fraunces',serif;font-size:0.98rem;font-weight:700;color:var(--dark);margin-bottom:16px;margin-top:24px;padding-bottom:9px;border-bottom:1.5px solid rgba(255,122,0,0.15);display:flex;align-items:center;gap:8px;}
+.modal-section-title:first-child{margin-top:0;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.radio-group{display:flex;gap:10px;}
+.radio-opt{flex:1;}
+.radio-opt input[type="radio"]{display:none;}
+.radio-opt label{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid rgba(26,18,8,0.12);background:var(--bg);cursor:pointer;font-size:0.875rem;font-weight:600;color:var(--mid);transition:all 0.2s;white-space:nowrap;}
+.radio-opt.veg input[type="radio"]:checked+label{border-color:var(--green-dark);background:rgba(46,204,113,0.08);color:var(--green-dark);}
+.radio-opt.nonveg input[type="radio"]:checked+label{border-color:#C0392B;background:rgba(192,57,43,0.07);color:#C0392B;}
+.modal-success{display:none;text-align:center;padding:44px 24px;animation:fadeUp 0.4s ease;}
+.modal-success-icon{font-size:4.5rem;display:block;margin-bottom:18px;}
+.modal-success-title{font-family:'Fraunces',serif;font-size:1.7rem;font-weight:900;color:var(--dark);margin-bottom:12px;}
+.modal-success-text{color:var(--mid);font-size:0.97rem;line-height:1.8;}
+
+/* ══════════ AUTH MODAL ══════════ */
+.auth-tabs{display:flex;border-bottom:2px solid rgba(26,18,8,0.07);margin-bottom:28px;}
+.auth-tab{flex:1;padding:14px;text-align:center;font-weight:700;font-size:0.95rem;color:var(--mid);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s;}
+.auth-tab.active{color:var(--orange);border-bottom-color:var(--orange);}
+.auth-form-wrap{display:none;}
+.auth-form-wrap.active{display:block;}
+.role-selector{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.role-card{border:2px solid rgba(26,18,8,0.10);border-radius:var(--radius-sm);padding:14px;cursor:pointer;text-align:center;transition:all 0.2s;background:var(--bg);}
+.role-card:hover{border-color:rgba(255,122,0,0.3);}
+.role-card.selected{border-color:var(--orange);background:rgba(255,122,0,0.05);}
+.role-card-icon{font-size:1.6rem;margin-bottom:8px;}
+.role-card-title{font-weight:700;font-size:0.875rem;color:var(--dark);}
+.role-card-sub{font-size:0.74rem;color:var(--mid);margin-top:3px;}
+.auth-divider{text-align:center;color:var(--light);font-size:0.82rem;margin:20px 0;position:relative;}
+.auth-divider::before,.auth-divider::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:rgba(26,18,8,0.1);}
+.auth-divider::before{left:0;}.auth-divider::after{right:0;}
+.auth-footer{text-align:center;font-size:0.85rem;color:var(--mid);margin-top:18px;}
+.auth-footer button{color:var(--orange);font-weight:700;background:none;text-decoration:underline;cursor:pointer;}
+
+/* ══════════ AUTH REQUIRED ══════════ */
+#auth-required-overlay{z-index:3000;}
+.auth-req-box{background:var(--white);border-radius:var(--radius-lg);padding:52px 40px;text-align:center;max-width:420px;width:100%;margin:auto;box-shadow:var(--shadow-lg);animation:modalIn 0.36s cubic-bezier(.22,1,.36,1);}
+.auth-req-icon{font-size:3.5rem;margin-bottom:18px;display:block;}
+.auth-req-title{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:900;color:var(--dark);margin-bottom:10px;}
+.auth-req-text{font-size:0.9rem;color:var(--mid);margin-bottom:28px;line-height:1.7;}
+.auth-req-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+/* ══════════ NOTIFICATIONS PANEL ══════════ */
+#notif-panel{position:fixed;top:70px;right:24px;width:340px;max-height:480px;background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow-lg);z-index:1500;display:none;flex-direction:column;border:1px solid rgba(26,18,8,0.08);animation:slideDown 0.3s cubic-bezier(.22,1,.36,1);}
+#notif-panel.open{display:flex;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-12px);}to{opacity:1;transform:none;}}
+.notif-panel-header{padding:18px 20px 14px;border-bottom:1px solid rgba(26,18,8,0.07);display:flex;align-items:center;justify-content:space-between;}
+.notif-panel-title{font-weight:700;font-size:0.95rem;color:var(--dark);}
+.notif-clear-btn{font-size:0.75rem;color:var(--orange);font-weight:600;cursor:pointer;background:none;}
+.notif-list{overflow-y:auto;flex:1;}
+.notif-item{padding:14px 20px;border-bottom:1px solid rgba(26,18,8,0.05);display:flex;gap:12px;align-items:flex-start;transition:background 0.15s;cursor:default;}
+.notif-item:hover{background:rgba(255,122,0,0.03);}
+.notif-item.unread{background:rgba(255,122,0,0.05);}
+.notif-item-dot{width:8px;height:8px;background:var(--orange);border-radius:50%;flex-shrink:0;margin-top:5px;}
+.notif-item-dot.read{background:var(--light);}
+.notif-item-text{font-size:0.8rem;color:var(--dark);line-height:1.5;}
+.notif-item-time{font-size:0.72rem;color:var(--light);margin-top:3px;}
+.notif-empty{padding:36px 20px;text-align:center;color:var(--light);font-size:0.85rem;}
+
+/* ══════════ DASHBOARD MODAL ══════════ */
+.dash-profile-bar{display:flex;align-items:center;gap:18px;background:linear-gradient(135deg,rgba(255,122,0,0.08),rgba(46,204,113,0.05));border-radius:var(--radius);padding:20px 24px;margin-bottom:24px;border:1px solid rgba(255,122,0,0.12);}
+.dash-avatar{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;color:#fff;flex-shrink:0;}
+.dash-name{font-family:'Fraunces',serif;font-size:1.2rem;font-weight:900;color:var(--dark);}
+.dash-email{font-size:0.8rem;color:var(--mid);}
+.dash-role-tag{margin-top:5px;display:inline-flex;align-items:center;gap:5px;font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:50px;}
+.dash-role-donor{background:rgba(255,122,0,0.12);color:var(--orange);}
+.dash-role-ngo{background:rgba(46,204,113,0.12);color:var(--green-dark);}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;}
+.dash-stat-card{background:var(--bg);border-radius:var(--radius-sm);padding:16px;text-align:center;border:1px solid rgba(26,18,8,0.07);}
+.dash-stat-num{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;color:var(--orange);line-height:1;}
+.dash-stat-label{font-size:0.72rem;color:var(--mid);margin-top:4px;font-weight:500;}
+.dash-tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.dash-tab-btn{padding:8px 16px;border-radius:50px;font-size:0.8rem;font-weight:600;border:1.5px solid rgba(26,18,8,0.1);color:var(--mid);background:var(--white);cursor:pointer;transition:all 0.2s;}
+.dash-tab-btn.active{background:var(--orange);color:#fff;border-color:var(--orange);}
+.dash-section{display:none;}
+.dash-section.active{display:block;}
+.dash-item{background:var(--bg);border-radius:var(--radius-sm);padding:16px;margin-bottom:12px;border:1.5px solid rgba(26,18,8,0.07);transition:border-color 0.2s;}
+.dash-item:hover{border-color:rgba(255,122,0,0.2);}
+.dash-item-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;}
+.dash-item-title{font-weight:700;font-size:0.95rem;color:var(--dark);}
+.dash-item-meta{font-size:0.78rem;color:var(--mid);margin-top:3px;}
+.dash-item-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.dash-btn{padding:8px 16px;border-radius:50px;font-size:0.78rem;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.dash-btn-accept{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;box-shadow:0 3px 10px rgba(46,204,113,0.3);}
+.dash-btn-accept:hover{transform:translateY(-1px);}
+.dash-btn-reject{background:rgba(231,76,60,0.1);color:#C0392B;border:1px solid rgba(231,76,60,0.2);}
+.dash-btn-reject:hover{background:rgba(231,76,60,0.18);}
+.dash-btn-view{background:rgba(255,122,0,0.1);color:var(--orange);border:1px solid rgba(255,122,0,0.2);}
+.dash-btn-view:hover{background:rgba(255,122,0,0.18);}
+.dash-empty{text-align:center;padding:40px 20px;color:var(--light);}
+.dash-empty-icon{font-size:2.5rem;margin-bottom:10px;display:block;}
+.dash-empty-text{font-size:0.85rem;}
+.dash-logout-btn{width:100%;background:rgba(231,76,60,0.1);color:#C0392B;border:1.5px solid rgba(231,76,60,0.2);padding:12px;border-radius:50px;font-size:0.9rem;font-weight:700;margin-top:20px;transition:all 0.2s;}
+.dash-logout-btn:hover{background:rgba(231,76,60,0.18);}
+
+/* ══════════ STATUS BADGES ══════════ */
+.status-badge{font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 10px;border-radius:50px;display:inline-flex;align-items:center;gap:4px;}
+.status-available{background:var(--green-pale);color:var(--green-dark);}
+.status-requested{background:rgba(241,196,15,0.15);color:#B7950B;}
+.status-accepted{background:rgba(52,152,219,0.12);color:#2471A3;}
+.status-donated{background:rgba(149,165,166,0.18);color:#5D6D7E;}
+
+/* ══════════ LISTING CARDS ══════════ */
+.listings-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.listing-card{background:var(--bg);border-radius:var(--radius);padding:22px;border:1.5px solid rgba(26,18,8,0.07);transition:transform 0.25s,box-shadow 0.25s,border-color 0.25s;}
+.listing-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(255,122,0,0.20);}
+.listing-card-new{border-color:rgba(46,204,113,0.35);animation:cardSlideIn 0.5s cubic-bezier(.22,1,.36,1) both;}
+@keyframes cardSlideIn{from{opacity:0;transform:translateY(-20px) scale(0.97);}to{opacity:1;transform:none;}}
+.listing-badge-row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.listing-badge{font-size:0.7rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:3px 9px;border-radius:50px;}
+.badge-fresh{background:var(--green-pale);color:var(--green-dark);}
+.badge-urgent{background:#FFF3E6;color:var(--orange);}
+.badge-new{background:rgba(52,152,219,0.12);color:#2471A3;}
+.badge-veg{background:rgba(46,204,113,0.1);color:var(--green-dark);}
+.badge-nonveg{background:rgba(192,57,43,0.09);color:#C0392B;}
+.listing-title{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;color:var(--dark);margin-bottom:10px;}
+.listing-meta{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.listing-meta-row{display:flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--mid);}
+.listing-donor{display:flex;align-items:center;gap:9px;padding:12px 0;border-top:1px solid rgba(26,18,8,0.07);border-bottom:1px solid rgba(26,18,8,0.07);margin-bottom:14px;}
+.listing-donor-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.85rem;color:#fff;flex-shrink:0;}
+.listing-donor-name{font-size:0.82rem;font-weight:600;color:var(--dark);}
+.listing-donor-type{font-size:0.74rem;color:var(--mid);}
+.btn-request{width:100%;background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;padding:11px;border-radius:50px;font-size:0.875rem;font-weight:700;box-shadow:0 4px 14px rgba(46,204,113,0.3);transition:transform 0.2s,box-shadow 0.2s,background 0.3s;cursor:pointer;}
+.btn-request:hover:not(.requested):not(.disabled){transform:translateY(-2px);box-shadow:0 8px 20px rgba(46,204,113,0.4);}
+.btn-request.requested,.btn-request.disabled{background:linear-gradient(135deg,#7F8C8D,#95A5A6);box-shadow:none;cursor:default;}
+.listings-empty{grid-column:1/-1;text-align:center;padding:60px 24px;color:var(--mid);}
+.listings-empty-icon{font-size:3.5rem;margin-bottom:16px;display:block;}
+.listings-empty-title{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--dark);margin-bottom:8px;}
+.listings-empty-text{font-size:0.9rem;line-height:1.7;}
+.request-pending-note{background:rgba(241,196,15,0.12);border:1px solid rgba(241,196,15,0.3);border-radius:var(--radius-sm);padding:10px 14px;font-size:0.78rem;color:#856404;margin-top:8px;}
+
+/* ══════════ TOAST ══════════ */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--dark);color:#fff;padding:13px 28px;border-radius:50px;font-size:0.88rem;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,0.28);z-index:9999;transition:transform 0.42s cubic-bezier(.22,1,.36,1),opacity 0.42s;opacity:0;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:8px;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+.pulse{animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,122,0,0.4);}50%{box-shadow:0 0 0 6px rgba(255,122,0,0);}}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--light);border-radius:3px;}::-webkit-scrollbar-thumb:hover{background:var(--orange);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:60px;}
+  .float-card-1,.float-card-2{display:none;}
+  .hero-card-main{max-width:100%;}
+  .about-grid{grid-template-columns:1fr;gap:48px;}
+  .how-steps{grid-template-columns:1fr;gap:40px;}
+  .how-arrow{display:none;}
+  .impact-grid{grid-template-columns:repeat(2,1fr);}
+  .testimonial-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;gap:48px;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px;}
+  .nav-links,.nav-cta{display:none;}
+  .nav-login-btn{display:none;}
+  .hamburger{display:flex;}
+  .form-row,.form-row-3{grid-template-columns:1fr;}
+  .listings-grid{grid-template-columns:1fr;}
+  .modal-header{padding:22px 20px 18px;}
+  .modal-body{padding:20px 20px 28px;}
+  .dash-stats{grid-template-columns:repeat(2,1fr);}
+  #notif-panel{right:12px;width:calc(100vw - 24px);}
+}
+@media(max-width:600px){
+  .impact-grid{grid-template-columns:1fr 1fr;gap:14px;}
+  .impact-card{padding:28px 18px;}
+  .impact-num{font-size:2.2rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .hero-buttons{flex-direction:column;}
+  .btn-primary,.btn-green{width:100%;justify-content:center;}
+  .about-stat-row{gap:20px;flex-wrap:wrap;}
+  .contact-form{padding:24px 18px;}
+  .hero-heading{font-size:2.4rem;}
+  .modal-box{border-radius:20px;}
+  .dash-stats{grid-template-columns:repeat(2,1fr);}
+  .auth-req-btns{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo" onclick="scrollTo({top:0,behavior:'smooth'})">
+        <div class="logo-icon">🌉</div>Food<span>Bridge</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <!-- Logged out state -->
+        <div id="nav-loggedout">
+          <button class="nav-login-btn" onclick="openAuth('login')">Login / Sign Up</button>
+          <button class="nav-cta" onclick="requireAuth('donate')">Donate Now →</button>
+        </div>
+        <!-- Logged in state (hidden initially) -->
+        <div id="nav-loggedin" style="display:none;align-items:center;gap:10px;">
+          <div class="nav-notif" onclick="toggleNotifPanel()" id="notif-bell" title="Notifications">
+            🔔
+            <span class="notif-badge hidden" id="notif-badge">0</span>
+          </div>
+          <div class="nav-profile" onclick="openDashboard()" id="nav-profile-btn">
+            <div class="nav-profile-avatar" id="nav-avatar"></div>
+            <span class="nav-profile-name" id="nav-name"></span>
+          </div>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu">
+      <a href="#hero" class="mob-link">Home</a>
+      <a href="#about" class="mob-link">About</a>
+      <a href="#how" class="mob-link">How It Works</a>
+      <a href="#impact" class="mob-link">Impact</a>
+      <a href="#testimonials" class="mob-link">Testimonials</a>
+      <a href="#contact" class="mob-link">Contact</a>
+      <div id="mob-loggedout">
+        <button class="mob-cta-btn" style="margin-bottom:8px" onclick="openAuth('login');closeMobileMenu();">Login / Sign Up</button>
+        <button class="mob-cta-btn" onclick="requireAuth('donate');closeMobileMenu();">Donate Food →</button>
+      </div>
+      <div id="mob-loggedin" style="display:none;">
+        <button class="mob-cta-btn" style="margin-bottom:8px" onclick="openDashboard();closeMobileMenu();">👤 My Dashboard</button>
+        <button class="mob-cta-btn" onclick="requireAuth('donate');closeMobileMenu();">🍱 Donate Food</button>
+      </div>
+    </nav>
+  </div>
+</nav>
+
+<!-- ══ NOTIFICATIONS PANEL ══ -->
+<div id="notif-panel">
+  <div class="notif-panel-header">
+    <span class="notif-panel-title">🔔 Notifications</span>
+    <button class="notif-clear-btn" onclick="markAllRead()">Mark all read</button>
+  </div>
+  <div class="notif-list" id="notif-list"></div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="reveal-left">
+        <div class="hero-badge">
+          <div class="dot pulse">🍃</div>
+          Fighting Hunger Since 2026
+        </div>
+        <h1 class="hero-heading">
+          Bridging <span class="accent">Food</span>,<br>
+          Reducing <span class="accent-green">Waste</span>
+        </h1>
+        <p class="hero-sub">Connect surplus food with people who need it most. Every meal saved is a life touched — join the movement today.</p>
+        <div class="hero-buttons">
+          <button class="btn-primary" onclick="requireAuth('donate')">🍱 Donate Food</button>
+          <button class="btn-green" onclick="requireAuth('request')">🙏 Request Food</button>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-item"><div class="check">✓</div> Verified NGOs</div>
+          <div class="trust-sep"></div>
+          <div class="trust-item"><div class="check">✓</div> Real-time Alerts</div>
+          <div class="trust-sep"></div>
+          <div class="trust-item"><div class="check">✓</div> 100% Free</div>
+        </div>
+      </div>
+      <div class="hero-visual reveal-right">
+        <div class="hero-card-main">
+          <div class="hero-card-img">
+            <div class="food-icons">
+              <div class="food-icon">🍕</div><div class="food-icon">🥗</div><div class="food-icon">🍚</div>
+              <div class="food-icon">🥖</div><div class="food-icon">🍛</div><div class="food-icon">🥘</div>
+            </div>
+          </div>
+          <div class="hero-card-title">Fresh Food Available Now</div>
+          <div class="hero-card-sub">Spice Garden Restaurant • 2 km away</div>
+          <div class="hero-card-meta">
+            <div class="hero-card-avatars">
+              <div class="hero-avatar a1">R</div>
+              <div class="hero-avatar a2">N</div>
+              <div class="hero-avatar a3">V</div>
+            </div>
+            <div class="hero-card-badge">✓ Verified Donor</div>
+          </div>
+        </div>
+        <div class="float-card float-card-1">
+          <div class="float-card-icon">🎉</div>
+          <div class="float-card-text"><strong>New Donation!</strong><span>50 meals • Just now</span></div>
+        </div>
+        <div class="float-card float-card-2">
+          <div class="float-card-icon">🏠</div>
+          <div class="float-card-text"><strong>Hunger Haven NGO</strong><span>Claimed • 12 mins ago</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="container">
+    <div class="centered reveal">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-heading">Our Mission & Values</h2>
+      <p class="section-sub">FoodBridge was born from a simple belief — no one should go hungry while food goes to waste.</p>
+    </div>
+    <div class="about-grid">
+      <div class="reveal-left">
+        <p class="about-paragraph">Every day, <strong>millions of kilograms of perfectly good food</strong> are discarded by restaurants, caterers, and households — while millions of people struggle to find their next meal. This paradox is what drives us.</p>
+        <p class="about-paragraph">FoodBridge is a technology platform that makes food donation <strong>effortless, transparent, and impactful</strong>. We connect food donors with NGOs, shelters, and individuals in real-time — turning waste into nourishment.</p>
+        <p class="about-paragraph">Built on values of <strong>dignity, community, and sustainability</strong>, every feature of FoodBridge is designed to remove friction from generosity and ensure food reaches those who need it fastest.</p>
+        <div class="about-stat-row">
+          <div class="about-stat"><div class="about-stat-num">50K+</div><div class="about-stat-label">Meals Delivered</div></div>
+          <div class="about-stat"><div class="about-stat-num">120+</div><div class="about-stat-label">NGO Partners</div></div>
+          <div class="about-stat"><div class="about-stat-num">18</div><div class="about-stat-label">Cities Active</div></div>
+        </div>
+      </div>
+      <div class="about-cards-col reveal-right">
+        <div class="about-card"><div class="about-card-icon icon-orange">🛡️</div><div><div class="about-card-title">Save Food</div><div class="about-card-text">Rescue surplus food before it reaches the landfill. Every plate saved reduces carbon emissions and fights climate change simultaneously.</div></div></div>
+        <div class="about-card"><div class="about-card-icon icon-green">❤️</div><div><div class="about-card-title">Help People</div><div class="about-card-text">Connect vulnerable communities — shelters, orphanages, and individuals — with nutritious meals they need, when they need them most.</div></div></div>
+        <div class="about-card"><div class="about-card-icon icon-blue">🤝</div><div><div class="about-card-title">Build Community</div><div class="about-card-text">Foster a culture of care and solidarity. FoodBridge turns strangers into neighbors, and surplus into shared abundance.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section id="how">
+  <div class="container">
+    <div class="centered reveal">
+      <div class="section-label">The Process</div>
+      <h2 class="section-heading">How FoodBridge Works</h2>
+      <p class="section-sub">Three simple steps to transform surplus food into meaningful impact for your community.</p>
+    </div>
+    <div class="how-steps">
+      <div class="how-step reveal" style="transition-delay:0.1s">
+        <div class="how-step-num">1</div>
+        <span class="how-step-icon">🍽️</span>
+        <div class="how-step-title">Donate Food</div>
+        <div class="how-step-text">Restaurants, households, caterers, and event organizers list their surplus food on FoodBridge in under 60 seconds.</div>
+        <span class="how-step-tag tag-orange">For Donors</span>
+      </div>
+      <div class="how-arrow reveal" style="transition-delay:0.2s">→</div>
+      <div class="how-step reveal" style="transition-delay:0.3s">
+        <div class="how-step-num">2</div>
+        <span class="how-step-icon">📡</span>
+        <div class="how-step-title">Connect</div>
+        <div class="how-step-text">Nearby verified NGOs and shelters receive instant alerts and can claim food in real-time through our smart matching system.</div>
+        <span class="how-step-tag tag-green">For NGOs</span>
+      </div>
+      <div class="how-arrow reveal" style="transition-delay:0.4s">→</div>
+      <div class="how-step reveal" style="transition-delay:0.5s">
+        <div class="how-step-num">3</div>
+        <span class="how-step-icon">🚚</span>
+        <div class="how-step-title">Deliver</div>
+        <div class="how-step-text">Volunteers pick up and deliver food swiftly. Donors receive impact reports confirming their contribution made a real difference.</div>
+        <span class="how-step-tag tag-blue">For Volunteers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IMPACT ══ -->
+<section id="impact">
+  <div class="container impact-inner">
+    <div class="centered reveal">
+      <div class="section-label" style="color:var(--orange)">Our Impact</div>
+      <h2 class="impact-heading">Numbers That Matter</h2>
+      <p class="impact-sub">Real lives changed, real food saved — here's what we've accomplished together.</p>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-card reveal" style="transition-delay:0.1s"><span class="impact-icon">🍱</span><span class="impact-num num-orange counter" data-target="52000">0</span><span class="impact-label">Meals Saved</span></div>
+      <div class="impact-card reveal" style="transition-delay:0.2s"><span class="impact-icon">🧑‍🍳</span><span class="impact-num num-green counter" data-target="1840">0</span><span class="impact-label">Donors Joined</span></div>
+      <div class="impact-card reveal" style="transition-delay:0.3s"><span class="impact-icon">🏠</span><span class="impact-num num-yellow counter" data-target="127">0</span><span class="impact-label">NGOs Connected</span></div>
+      <div class="impact-card reveal" style="transition-delay:0.4s"><span class="impact-icon">🌆</span><span class="impact-num num-blue counter" data-target="18">0</span><span class="impact-label">Cities Reached</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TESTIMONIALS ══ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="centered reveal">
+      <div class="section-label">Voices of Change</div>
+      <h2 class="section-heading">What Our Community Says</h2>
+      <p class="section-sub">From restaurant kitchens to NGO shelters — real stories from real people making a difference.</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal" style="transition-delay:0.1s">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Every evening, we used to throw away at least 30 portions of perfectly good food. FoodBridge changed that completely. Now those meals reach families who truly need it.</p>
+        <div class="testimonial-author"><div class="testimonial-avatar av1">R</div><div><div class="testimonial-name">Rajesh Mehta</div><div class="testimonial-role">Owner, Spice Garden Restaurant, Mumbai</div></div></div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.2s">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">As a volunteer coordinator, managing donations used to be chaotic. FoodBridge streamlined everything. The real-time alerts have helped us feed 40% more people every week.</p>
+        <div class="testimonial-author"><div class="testimonial-avatar av2">P</div><div><div class="testimonial-name">Priya Sharma</div><div class="testimonial-role">NGO Coordinator, Hunger Haven Foundation</div></div></div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.3s">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">I started donating leftover food from college events through FoodBridge. It takes five minutes. Knowing our surplus biryani feeds a family instead of going to waste — that's fulfilling.</p>
+        <div class="testimonial-author"><div class="testimonial-avatar av3">A</div><div><div class="testimonial-name">Aakash Verma</div><div class="testimonial-role">Student Volunteer, IIT Bombay</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<section id="cta-banner">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2 class="cta-heading">Ready to Make a Difference?</h2>
+      <p class="cta-sub">Join thousands of donors, NGOs, and volunteers already bridging the gap between food waste and hunger.</p>
+      <button class="btn-white" onclick="requireAuth('donate')">🌉 Join FoodBridge Today</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="container">
+    <div class="centered reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-heading">Let's Start Something Good</h2>
+      <p class="section-sub">Whether you're a restaurant, an NGO, a volunteer, or a believer in this cause — we'd love to hear from you.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal-left">
+        <div class="contact-info-item"><div class="contact-info-icon">🏫</div><div><div class="contact-info-title">Our Base</div><div class="contact-info-text">K J College Of Engineering &amp; Management Research<br>Pune, Maharashtra, India</div></div></div>
+        <div class="contact-info-item"><div class="contact-info-icon">📞</div><div><div class="contact-info-title">Call Us</div><div class="contact-info-text"><a href="tel:+917020248627" style="color:var(--orange);font-weight:600;">+91 70202 48627</a><br><span style="font-size:0.8rem;color:var(--light);">Mon–Sat, 9am–6pm IST</span></div></div></div>
+        <div class="contact-info-item"><div class="contact-info-icon">📧</div><div><div class="contact-info-title">Email Us</div><div class="contact-info-text">hello@foodbridge.org<br>partnerships@foodbridge.org</div></div></div>
+        <div class="contact-info-item"><div class="contact-info-icon">🤝</div><div><div class="contact-info-title">Partner With Us</div><div class="contact-info-text">We actively onboard restaurants, caterers, NGOs, and corporate CSR partners.</div></div></div>
+      </div>
+      <div class="contact-form reveal-right">
+        <div class="form-err-msg" id="contact-err">⚠️ Please fill in all required fields.</div>
+        <div class="form-group"><label class="form-label" for="c-name">Your Name *</label><input class="form-input" type="text" id="c-name" placeholder="e.g. Arjun Kapoor"/></div>
+        <div class="form-group"><label class="form-label" for="c-email">Email Address *</label><input class="form-input" type="email" id="c-email" placeholder="you@example.com"/></div>
+        <div class="form-group"><label class="form-label" for="c-role">I am a...</label>
+          <select class="form-input form-select" id="c-role">
+            <option value="">Select your role</option>
+            <option>Restaurant / Caterer</option><option>NGO / Shelter</option><option>Volunteer</option>
+            <option>Corporate / CSR</option><option>Individual / Household</option><option>Media / Press</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label" for="c-msg">Your Message *</label><textarea class="form-textarea" id="c-msg" placeholder="Tell us about yourself..."></textarea></div>
+        <button class="form-submit" id="contact-submit-btn">Send Message 🚀</button>
+        <div class="form-success-msg" id="contact-success">✅ Thank you! We'll be in touch within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="color:#fff;margin-bottom:16px;cursor:default;"><div class="logo-icon">🌉</div>Food<span>Bridge</span></div>
+        <p class="footer-desc">Bridging surplus food with those who need it most. Together, we can end hunger, one meal at a time.</p>
+        <div class="footer-socials">
+          <div class="social-btn">𝕏</div><div class="social-btn">📸</div><div class="social-btn">in</div><div class="social-btn">f</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#hero">Home</a></li><li><a href="#about">About Us</a></li>
+          <li><a href="#how">How It Works</a></li><li><a href="#impact">Our Impact</a></li><li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">For Donors</div>
+        <ul class="footer-links">
+          <li><button onclick="requireAuth('donate')">Register as Donor</button></li>
+          <li><button onclick="requireAuth('donate')">List Food Donation</button></li>
+          <li><a href="#contact">Corporate CSR</a></li>
+          <li><button onclick="requireAuth('donate')">Donor Dashboard</button></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">For NGOs</div>
+        <ul class="footer-links">
+          <li><button onclick="openAuth('signup')">Register NGO</button></li>
+          <li><button onclick="requireAuth('request')">Receive Donations</button></li>
+          <li><a href="#contact">Volunteer Network</a></li>
+          <li><a href="#contact">Partnership Program</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 FoodBridge. All rights reserved. Made with <span class="footer-heart">♥</span> for humanity.</div>
+      <div style="display:flex;gap:20px;font-size:0.8rem;">
+        <a href="#" style="color:rgba(255,255,255,0.4);" onmouseover="this.style.color='#FF7A00'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Privacy Policy</a>
+        <a href="#" style="color:rgba(255,255,255,0.4);" onmouseover="this.style.color='#FF7A00'" onmouseout="this.style.color='rgba(255,255,255,0.4)'">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     AUTH MODAL (Login / Signup)
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="auth-overlay" onclick="overlayClick(event,'auth-overlay')">
+  <div class="modal-box" style="max-width:500px;">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="auth-modal-title">👋 Welcome to FoodBridge</div>
+        <div class="modal-subtitle">Create an account or log in to continue</div>
+      </div>
+      <button class="modal-close" onclick="closeAuth()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</div>
+        <div class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Sign Up</div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form-wrap active" id="login-form">
+        <div class="form-err-msg" id="login-err"></div>
+        <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" id="l-email" placeholder="you@example.com"/></div>
+        <div class="form-group"><label class="form-label">Password</label><input class="form-input" type="password" id="l-pass" placeholder="Your password"/></div>
+        <button class="form-submit" onclick="doLogin()">Login →</button>
+        <div class="auth-footer">Don't have an account? <button onclick="switchAuthTab('signup')">Sign up free</button></div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div class="auth-form-wrap" id="signup-form">
+        <div class="form-err-msg" id="signup-err"></div>
+        <div class="modal-section-title" style="margin-top:0">Select Your Role</div>
+        <div class="role-selector">
+          <div class="role-card selected" id="role-donor" onclick="selectRole('donor')">
+            <div class="role-card-icon">🍽️</div>
+            <div class="role-card-title">Food Donor</div>
+            <div class="role-card-sub">Restaurant, household, caterer, or event organizer</div>
+          </div>
+          <div class="role-card" id="role-ngo" onclick="selectRole('ngo')">
+            <div class="role-card-icon">🏠</div>
+            <div class="role-card-title">NGO / Receiver</div>
+            <div class="role-card-sub">Shelter, NGO, community kitchen, or individual</div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" type="text" id="s-name" placeholder="Rajesh Kumar"/></div>
+          <div class="form-group"><label class="form-label">Phone Number *</label><input class="form-input" type="tel" id="s-phone" placeholder="+91 98765 43210"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email Address *</label><input class="form-input" type="email" id="s-email" placeholder="you@example.com"/></div>
+        <div class="form-group"><label class="form-label">Password *</label><input class="form-input" type="password" id="s-pass" placeholder="Min. 6 characters"/></div>
+        <button class="form-submit" onclick="doSignup()">Create Account 🚀</button>
+        <div class="auth-footer">Already have an account? <button onclick="switchAuthTab('login')">Log in</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH REQUIRED POPUP -->
+<div class="modal-overlay" id="auth-required-overlay" onclick="overlayClick(event,'auth-required-overlay')">
+  <div class="auth-req-box">
+    <span class="auth-req-icon">🔐</span>
+    <div class="auth-req-title">Login Required</div>
+    <p class="auth-req-text">Please login or create a free account to donate food, request food, and access your personal dashboard.</p>
+    <div class="auth-req-btns">
+      <button class="btn-primary" onclick="closeAuthRequired();openAuth('login');">Login →</button>
+      <button class="btn-green" onclick="closeAuthRequired();openAuth('signup');">Sign Up Free</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DASHBOARD MODAL
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="dashboard-overlay" onclick="overlayClick(event,'dashboard-overlay')">
+  <div class="modal-box modal-box-dash" id="dashboard-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">👤 My Dashboard</div>
+        <div class="modal-subtitle" id="dash-subtitle">Your personal FoodBridge hub</div>
+      </div>
+      <button class="modal-close" onclick="closeDashboard()">✕</button>
+    </div>
+    <div class="modal-body" id="dashboard-body">
+      <!-- Rendered dynamically -->
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DONATE FOOD MODAL
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="donate-overlay" onclick="overlayClick(event,'donate-overlay')">
+  <div class="modal-box" id="donate-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">🍱 Donate Food</div>
+        <div class="modal-subtitle">Fill in the form below to list your surplus food donation.</div>
+      </div>
+      <button class="modal-close" onclick="closeDonate()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="donate-form">
+        <div class="form-err-msg" id="donate-err">⚠️ Please fill in all required fields marked with *</div>
+        <div class="modal-section-title">🍽️ Food Donation Details</div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="df-food">Food Name / Type *</label><input class="form-input" type="text" id="df-food" placeholder="e.g. Dal Rice, Biryani, Bread"/></div>
+          <div class="form-group"><label class="form-label">Food Category *</label>
+            <div class="radio-group">
+              <div class="radio-opt veg"><input type="radio" name="df-type" id="df-veg" value="veg" checked/><label for="df-veg">🟢 Veg</label></div>
+              <div class="radio-opt nonveg"><input type="radio" name="df-type" id="df-nonveg" value="nonveg"/><label for="df-nonveg">🔴 Non-Veg</label></div>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="df-qty">Quantity *</label><input class="form-input" type="text" id="df-qty" placeholder="e.g. 20 plates / 5 kg / 30 packets"/></div>
+          <div class="form-group"><label class="form-label" for="df-pickup">Pickup Location *</label><input class="form-input" type="text" id="df-pickup" placeholder="Exact pickup address"/></div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group"><label class="form-label" for="df-date">Date Made *</label><input class="form-input" type="date" id="df-date"/></div>
+          <div class="form-group"><label class="form-label" for="df-time">Time Made *</label><input class="form-input" type="time" id="df-time"/></div>
+          <div class="form-group"><label class="form-label" for="df-expiry">Best Before *</label><input class="form-input" type="datetime-local" id="df-expiry"/></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="df-notes">Additional Notes</label><textarea class="form-textarea" id="df-notes" style="min-height:80px;" placeholder="Allergies, storage tips, handling instructions..."></textarea></div>
+        <button class="form-submit" onclick="submitDonate()">Submit Donation 🌿</button>
+      </div>
+      <div class="modal-success" id="donate-success">
+        <span class="modal-success-icon">🎉</span>
+        <div class="modal-success-title">Donation Listed Successfully!</div>
+        <p class="modal-success-text">Your food donation has been listed successfully.<br>NGOs will be notified right away.<br><br><strong style="color:var(--orange)">Together, we're fighting hunger one meal at a time.</strong></p>
+        <button class="btn-primary" onclick="closeDonate()" style="margin:28px auto 0;display:inline-flex;">Close ✕</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     REQUEST FOOD MODAL
+══════════════════════════════════════════ -->
+<div class="modal-overlay" id="request-overlay" onclick="overlayClick(event,'request-overlay')">
+  <div class="modal-box modal-box-wide" id="request-box">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">🙏 Available Food Listings</div>
+        <div class="modal-subtitle">Browse verified donations. Request food for your community.</div>
+      </div>
+      <button class="modal-close" onclick="closeRequest()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="listings-grid" id="listings-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════════════
+   DATA LAYER — localStorage keys
+══════════════════════════════════════════════════ */
+const K = {
+  USERS: 'fb_users',
+  SESSION: 'fb_session',
+  DONATIONS: 'fb_donations',
+  REQUESTS: 'fb_requests',
+  NOTIFS: 'fb_notifs',
+};
+
+const ls = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch { return null; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+  arr: k => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } },
+};
+
+/* ══════════════════════════════════════════════════
+   AUTH HELPERS
+══════════════════════════════════════════════════ */
+function getSession() { return ls.get(K.SESSION); }
+function getCurrentUser() {
+  const s = getSession();
+  if (!s) return null;
+  return ls.arr(K.USERS).find(u => u.id === s.userId) || null;
+}
+function isLoggedIn() { return !!getCurrentUser(); }
+
+const AVATAR_COLORS = ['#FF7A00','#27AE60','#2980B9','#8E44AD','#D35400','#C0392B','#16A085','#F39C12','#E91E8C'];
+
+function hashPw(pw) {
+  // Simple deterministic hash (demo only)
+  let h = 0;
+  for (let i = 0; i < pw.length; i++) { h = ((h << 5) - h) + pw.charCodeAt(i); h |= 0; }
+  return h.toString(36);
+}
+
+/* ══════════════════════════════════════════════════
+   DONATIONS / REQUESTS / NOTIFS
+══════════════════════════════════════════════════ */
+function getDonations() { return ls.arr(K.DONATIONS); }
+function saveDonations(arr) { ls.set(K.DONATIONS, arr); }
+
+function getRequests() { return ls.arr(K.REQUESTS); }
+function saveRequests(arr) { ls.set(K.REQUESTS, arr); }
+
+function getNotifs() { return ls.arr(K.NOTIFS); }
+function saveNotifs(arr) { ls.set(K.NOTIFS, arr); }
+
+function addNotif(userId, message, type, donationId, requestId) {
+  const notifs = getNotifs();
+  notifs.push({ id: 'n-' + Date.now() + Math.random(), userId, message, type, donationId: donationId || null, requestId: requestId || null, read: false, timestamp: Date.now() });
+  saveNotifs(notifs);
+}
+
+function unreadNotifCount(userId) {
+  return getNotifs().filter(n => n.userId === userId && !n.read).length;
+}
+
+/* ══════════════════════════════════════════════════
+   UI HELPERS
+══════════════════════════════════════════════════ */
+const lockScroll = () => document.body.style.overflow = 'hidden';
+const unlockScroll = () => document.body.style.overflow = '';
+
+function showToast(msg, color) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = color || 'var(--dark)';
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3400);
+}
+
+function overlayClick(e, id) {
+  if (e.target.id === id) {
+    if (id === 'auth-overlay') closeAuth();
+    else if (id === 'donate-overlay') closeDonate();
+    else if (id === 'request-overlay') closeRequest();
+    else if (id === 'dashboard-overlay') closeDashboard();
+    else if (id === 'auth-required-overlay') closeAuthRequired();
+  }
+}
+
+function fmtDate(v) {
+  if (!v) return '';
+  const [y,m,d] = v.split('-');
+  const mo = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return `${d} ${mo[parseInt(m,10)-1]} ${y}`;
+}
+function fmtTime(v) {
+  if (!v) return '';
+  const [hh,mm] = v.split(':');
+  const h = parseInt(hh,10);
+  return `${h%12||12}:${mm} ${h>=12?'PM':'AM'}`;
+}
+function fmtDateTime(v) {
+  if (!v) return '';
+  const [dp, tp] = v.split('T');
+  return `${fmtDate(dp)}, ${fmtTime(tp)}`;
+}
+function timeAgo(ts) {
+  const d = (Date.now() - ts) / 1000;
+  if (d < 60) return 'Just now';
+  if (d < 3600) return `${Math.floor(d/60)}m ago`;
+  if (d < 86400) return `${Math.floor(d/3600)}h ago`;
+  return `${Math.floor(d/86400)}d ago`;
+}
+
+/* ══════════════════════════════════════════════════
+   NAVBAR STATE UPDATE
+══════════════════════════════════════════════════ */
+function updateNavbar() {
+  const user = getCurrentUser();
+  const lo = document.getElementById('nav-loggedout');
+  const li = document.getElementById('nav-loggedin');
+  const mobLo = document.getElementById('mob-loggedout');
+  const mobLi = document.getElementById('mob-loggedin');
+
+  if (user) {
+    lo.style.display = 'none';
+    li.style.display = 'flex';
+    mobLo.style.display = 'none';
+    mobLi.style.display = 'block';
+    const av = document.getElementById('nav-avatar');
+    av.textContent = user.name.charAt(0).toUpperCase();
+    av.style.background = user.color;
+    document.getElementById('nav-name').textContent = user.name.split(' ')[0];
+    updateNotifBadge();
+  } else {
+    lo.style.display = 'flex';
+    li.style.display = 'none';
+    mobLo.style.display = 'block';
+    mobLi.style.display = 'none';
+  }
+}
+
+function updateNotifBadge() {
+  const user = getCurrentUser();
+  if (!user) return;
+  const cnt = unreadNotifCount(user.id);
+  const badge = document.getElementById('notif-badge');
+  if (cnt > 0) {
+    badge.textContent = cnt > 9 ? '9+' : cnt;
+    badge.classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   AUTH MODAL
+══════════════════════════════════════════════════ */
+let selectedRole = 'donor';
+let pendingAction = null;
+
+function requireAuth(action) {
+  if (isLoggedIn()) {
+    if (action === 'donate') openDonateModal();
+    else if (action === 'request') openRequestModal();
+  } else {
+    pendingAction = action;
+    document.getElementById('auth-required-overlay').classList.add('active');
+    lockScroll();
+  }
+}
+
+function closeAuthRequired() {
+  document.getElementById('auth-required-overlay').classList.remove('active');
+  unlockScroll();
+}
+
+function openAuth(tab) {
+  closeAuthRequired();
+  switchAuthTab(tab || 'login');
+  document.getElementById('auth-overlay').classList.add('active');
+  lockScroll();
+}
+
+function closeAuth() {
+  document.getElementById('auth-overlay').classList.remove('active');
+  unlockScroll();
+}
+
+function switchAuthTab(t) {
+  document.getElementById('tab-login').classList.toggle('active', t === 'login');
+  document.getElementById('tab-signup').classList.toggle('active', t === 'signup');
+  document.getElementById('login-form').classList.toggle('active', t === 'login');
+  document.getElementById('signup-form').classList.toggle('active', t === 'signup');
+  document.getElementById('login-err').classList.remove('show');
+  document.getElementById('signup-err').classList.remove('show');
+}
+
+function selectRole(role) {
+  selectedRole = role;
+  document.getElementById('role-donor').classList.toggle('selected', role === 'donor');
+  document.getElementById('role-ngo').classList.toggle('selected', role === 'ngo');
+}
+
+function showErr(elId, msg) {
+  const el = document.getElementById(elId);
+  el.textContent = '⚠️ ' + msg;
+  el.classList.add('show');
+}
+
+function doSignup() {
+  const name = document.getElementById('s-name').value.trim();
+  const phone = document.getElementById('s-phone').value.trim();
+  const email = document.getElementById('s-email').value.trim().toLowerCase();
+  const pass = document.getElementById('s-pass').value;
+
+  if (!name || !phone || !email || !pass) return showErr('signup-err', 'Please fill in all fields.');
+  if (pass.length < 6) return showErr('signup-err', 'Password must be at least 6 characters.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr('signup-err', 'Please enter a valid email address.');
+
+  const users = ls.arr(K.USERS);
+  if (users.find(u => u.email === email)) return showErr('signup-err', 'This email is already registered. Please login.');
+
+  const colorIdx = users.length % AVATAR_COLORS.length;
+  const user = {
+    id: 'u-' + Date.now(),
+    name, phone, email, role: selectedRole,
+    password: hashPw(pass),
+    color: AVATAR_COLORS[colorIdx],
+    letter: name.charAt(0).toUpperCase(),
+    createdAt: Date.now()
+  };
+  users.push(user);
+  ls.set(K.USERS, users);
+  ls.set(K.SESSION, { userId: user.id });
+
+  closeAuth();
+  updateNavbar();
+  showToast('🎉 Welcome to FoodBridge, ' + user.name.split(' ')[0] + '!', 'var(--green-dark)');
+
+  if (pendingAction) {
+    const a = pendingAction; pendingAction = null;
+    setTimeout(() => { if (a === 'donate') openDonateModal(); else if (a === 'request') openRequestModal(); }, 400);
+  }
+}
+
+function doLogin() {
+  const email = document.getElementById('l-email').value.trim().toLowerCase();
+  const pass = document.getElementById('l-pass').value;
+
+  if (!email || !pass) return showErr('login-err', 'Please enter your email and password.');
+
+  const users = ls.arr(K.USERS);
+  const user = users.find(u => u.email === email);
+  if (!user) return showErr('login-err', 'No account found with this email. Please sign up.');
+  if (user.password !== hashPw(pass)) return showErr('login-err', 'Incorrect password. Please try again.');
+
+  ls.set(K.SESSION, { userId: user.id });
+  closeAuth();
+  updateNavbar();
+  showToast('✅ Welcome back, ' + user.name.split(' ')[0] + '!', 'var(--green-dark)');
+
+  if (pendingAction) {
+    const a = pendingAction; pendingAction = null;
+    setTimeout(() => { if (a === 'donate') openDonateModal(); else if (a === 'request') openRequestModal(); }, 400);
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem(K.SESSION);
+  closeDashboard();
+  updateNavbar();
+  showToast('👋 You have been logged out.');
+  closeNotifPanel();
+}
+
+/* ══════════════════════════════════════════════════
+   NOTIFICATIONS PANEL
+══════════════════════════════════════════════════ */
+function toggleNotifPanel() {
+  const panel = document.getElementById('notif-panel');
+  if (panel.classList.contains('open')) {
+    closeNotifPanel();
+  } else {
+    renderNotifPanel();
+    panel.classList.add('open');
+  }
+}
+
+function closeNotifPanel() {
+  document.getElementById('notif-panel').classList.remove('open');
+}
+
+function renderNotifPanel() {
+  const user = getCurrentUser();
+  if (!user) return;
+  const notifs = getNotifs().filter(n => n.userId === user.id).sort((a,b) => b.timestamp - a.timestamp);
+  const list = document.getElementById('notif-list');
+  if (!notifs.length) {
+    list.innerHTML = '<div class="notif-empty">🔔 No notifications yet</div>';
+    return;
+  }
+  list.innerHTML = notifs.map(n => `
+    <div class="notif-item ${n.read ? '' : 'unread'}">
+      <div class="notif-item-dot ${n.read ? 'read' : ''}"></div>
+      <div>
+        <div class="notif-item-text">${n.message}</div>
+        <div class="notif-item-time">${timeAgo(n.timestamp)}</div>
+      </div>
+    </div>`).join('');
+}
+
+function markAllRead() {
+  const user = getCurrentUser();
+  if (!user) return;
+  const notifs = getNotifs().map(n => n.userId === user.id ? {...n, read: true} : n);
+  saveNotifs(notifs);
+  updateNotifBadge();
+  renderNotifPanel();
+}
+
+/* ══════════════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════════════ */
+function openDashboard() {
+  const user = getCurrentUser();
+  if (!user) { openAuth('login'); return; }
+  renderDashboard(user);
+  document.getElementById('dashboard-overlay').classList.add('active');
+  lockScroll();
+}
+
+function closeDashboard() {
+  document.getElementById('dashboard-overlay').classList.remove('active');
+  unlockScroll();
+}
+
+function renderDashboard(user) {
+  const isDonor = user.role === 'donor';
+  const donations = getDonations();
+  const requests = getRequests();
+
+  // Stats
+  let statsHTML, tabsHTML, sectionsHTML;
+
+  if (isDonor) {
+    const myDonations = donations.filter(d => d.donorId === user.id);
+    const activeDons = myDonations.filter(d => d.status === 'available' || d.status === 'requested');
+    const acceptedDons = myDonations.filter(d => d.status === 'accepted');
+    const donatedDons = myDonations.filter(d => d.status === 'donated');
+
+    // Requests coming to my donations
+    const myDonationIds = myDonations.map(d => d.id);
+    const incomingRequests = requests.filter(r => myDonationIds.includes(r.donationId) && r.status === 'pending');
+
+    statsHTML = `
+      <div class="dash-stats">
+        <div class="dash-stat-card"><div class="dash-stat-num">${myDonations.length}</div><div class="dash-stat-label">Total Listed</div></div>
+        <div class="dash-stat-card"><div class="dash-stat-num" style="color:var(--green-dark)">${activeDons.length}</div><div class="dash-stat-label">Active</div></div>
+        <div class="dash-stat-card"><div class="dash-stat-num" style="color:#2980B9">${acceptedDons.length}</div><div class="dash-stat-label">Accepted</div></div>
+        <div class="dash-stat-card"><div class="dash-stat-num" style="color:var(--mid)">${donatedDons.length}</div><div class="dash-stat-label">Donated</div></div>
+      </div>`;
+
+    tabsHTML = `
+      <div class="dash-tabs">
+        <button class="dash-tab-btn active" onclick="switchDashTab('my-listings')">My Listings (${myDonations.length})</button>
+        <button class="dash-tab-btn" onclick="switchDashTab('incoming')">Incoming Requests <span style="background:var(--orange);color:#fff;border-radius:50px;padding:1px 7px;font-size:0.68rem;margin-left:4px;">${incomingRequests.length}</span></button>
+      </div>`;
+
+    const listingsHTML = myDonations.length === 0
+      ? `<div class="dash-empty"><span class="dash-empty-icon">🍽️</span><div class="dash-empty-text">No donations listed yet. Add your first donation!</div></div>`
+      : myDonations.sort((a,b) => b.timestamp - a.timestamp).map(d => {
+          const donReqs = requests.filter(r => r.donationId === d.id);
+          return `
+          <div class="dash-item">
+            <div class="dash-item-header">
+              <div>
+                <div class="dash-item-title">${d.title}</div>
+                <div class="dash-item-meta">📦 ${d.qty} &nbsp;•&nbsp; 📍 ${d.pickup} &nbsp;•&nbsp; ${timeAgo(d.timestamp)}</div>
+              </div>
+              ${statusBadgeHTML(d.status)}
+            </div>
+            ${donReqs.length ? `<div class="dash-item-meta" style="margin-top:4px;">👥 ${donReqs.length} request(s) received</div>` : ''}
+          </div>`;
+        }).join('');
+
+    const incomingHTML = incomingRequests.length === 0
+      ? `<div class="dash-empty"><span class="dash-empty-icon">📭</span><div class="dash-empty-text">No pending requests right now.</div></div>`
+      : incomingRequests.sort((a,b) => b.timestamp - a.timestamp).map(r => {
+          const don = donations.find(d => d.id === r.donationId);
+          if (!don) return '';
+          const requester = ls.arr(K.USERS).find(u => u.id === r.requesterId);
+          return `
+          <div class="dash-item">
+            <div class="dash-item-header">
+              <div>
+                <div class="dash-item-title">${don.title}</div>
+                <div class="dash-item-meta">
+                  🙏 Requested by: <strong>${r.requesterName}</strong> (${requester ? requester.phone : 'N/A'})<br>
+                  📧 ${r.requesterEmail} &nbsp;•&nbsp; ${timeAgo(r.timestamp)}
+                </div>
+              </div>
+              <span class="status-badge status-requested">⏳ Pending</span>
+            </div>
+            <div class="dash-item-actions">
+              <button class="dash-btn dash-btn-accept" onclick="acceptRequest('${r.id}','${don.id}')">✅ Accept</button>
+              <button class="dash-btn dash-btn-reject" onclick="rejectRequest('${r.id}','${don.id}')">✕ Reject</button>
+            </div>
+          </div>`;
+        }).join('');
+
+    sectionsHTML = `
+      <div class="dash-section active" id="dash-my-listings">${listingsHTML}</div>
+      <div class="dash-section" id="dash-incoming">${incomingHTML}</div>`;
+
+  } else {
+    // NGO dashboard
+    const myRequests = requests.filter(r => r.requesterId === user.id);
+    const approvedReqs = myRequests.filter(r => r.status === 'accepted');
+    const pendingReqs = myRequests.filter(r => r.status === 'pending');
+    const completedReqs = myRequests.filter(r => r.status === 'accepted' && donations.find(d => d.id === r.donationId)?.status === 'donated');
+
+    statsHTML = `
+      <div class="dash-stats">
+        <div class="dash-stat-card"><div class="dash-stat-num">${myRequests.length}</div><div class="dash-stat-label">Requested</div></div>
+        <div class="dash-stat-card"><div class="dash-stat-num" style="color:var(--orange)">${pendingReqs.length}</div><div class="dash-stat-label">Pending</div></div>
+        <div class="dash-stat-card"><div class="dash-stat-num" style="color:var(--green-dark)">${approvedReqs.length}</div><div class="dash-stat-label">Approved</div></div>
+        <div class="dash-stat-card"><div class="dash-stat-num" style="color:var(--mid)">${completedReqs.length}</div><div class="dash-stat-label">Received</div></div>
+      </div>`;
+
+    tabsHTML = `
+      <div class="dash-tabs">
+        <button class="dash-tab-btn active" onclick="switchDashTab('my-requests')">My Requests (${myRequests.length})</button>
+      </div>`;
+
+    const reqsHTML = myRequests.length === 0
+      ? `<div class="dash-empty"><span class="dash-empty-icon">🙏</span><div class="dash-empty-text">No requests yet. Browse available food listings!</div><button class="btn-green" style="margin-top:16px;display:inline-flex;" onclick="closeDashboard();requireAuth('request');">Browse Listings →</button></div>`
+      : myRequests.sort((a,b) => b.timestamp - a.timestamp).map(r => {
+          const don = donations.find(d => d.id === r.donationId);
+          if (!don) return '';
+          return `
+          <div class="dash-item">
+            <div class="dash-item-header">
+              <div>
+                <div class="dash-item-title">${don.title}</div>
+                <div class="dash-item-meta">📦 ${don.qty} &nbsp;•&nbsp; 📍 ${don.pickup} &nbsp;•&nbsp; 👤 ${don.donorName}<br>${timeAgo(r.timestamp)}</div>
+              </div>
+              ${statusBadgeHTML(r.status === 'accepted' ? 'accepted' : r.status === 'rejected' ? 'donated' : 'requested')}
+            </div>
+          </div>`;
+        }).join('');
+
+    sectionsHTML = `<div class="dash-section active" id="dash-my-requests">${reqsHTML}</div>`;
+  }
+
+  const body = document.getElementById('dashboard-body');
+  body.innerHTML = `
+    <div class="dash-profile-bar">
+      <div class="dash-avatar" style="background:${user.color}">${user.letter}</div>
+      <div>
+        <div class="dash-name">${user.name}</div>
+        <div class="dash-email">${user.email} &nbsp;•&nbsp; ${user.phone}</div>
+        <div class="dash-role-tag ${isDonor ? 'dash-role-donor' : 'dash-role-ngo'}">${isDonor ? '🍽️ Food Donor' : '🏠 NGO / Receiver'}</div>
+      </div>
+    </div>
+    ${statsHTML}
+    ${tabsHTML}
+    ${sectionsHTML}
+    <button class="dash-logout-btn" onclick="doLogout()">🚪 Logout</button>`;
+
+  document.getElementById('dash-subtitle').textContent = isDonor
+    ? 'Manage your donations and incoming requests'
+    : 'Track your food requests and approvals';
+}
+
+function statusBadgeHTML(status) {
+  const map = {
+    available: ['status-available', '🟢 Available'],
+    requested: ['status-requested', '⏳ Requested'],
+    accepted: ['status-accepted', '✅ Accepted'],
+    donated: ['status-donated', '📦 Donated'],
+    pending: ['status-requested', '⏳ Pending'],
+    rejected: ['status-donated', '✕ Rejected'],
+  };
+  const [cls, label] = map[status] || ['status-available', status];
+  return `<span class="status-badge ${cls}">${label}</span>`;
+}
+
+function switchDashTab(tab) {
+  document.querySelectorAll('.dash-tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.dash-section').forEach(s => s.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  const sec = document.getElementById('dash-' + tab);
+  if (sec) sec.classList.add('active');
+}
+
+function acceptRequest(requestId, donationId) {
+  const reqs = getRequests();
+  const dons = getDonations();
+  const user = getCurrentUser();
+
+  const req = reqs.find(r => r.id === requestId);
+  if (!req) return;
+
+  // Accept this request, reject all others for same donation
+  reqs.forEach(r => {
+    if (r.donationId === donationId && r.status === 'pending') {
+      r.status = r.id === requestId ? 'accepted' : 'rejected';
+    }
+  });
+  saveRequests(reqs);
+
+  // Update donation status to accepted
+  const donIdx = dons.findIndex(d => d.id === donationId);
+  if (donIdx > -1) {
+    dons[donIdx].status = 'accepted';
+    dons[donIdx].acceptedRequestId = requestId;
+    saveDonations(dons);
+  }
+
+  // Notify requester
+  addNotif(req.requesterId, `✅ Your request for "${dons[donIdx]?.title}" has been accepted! Contact the donor to arrange pickup.`, 'accepted', donationId, requestId);
+
+  // Re-render
+  renderDashboard(user);
+  updateNotifBadge();
+  showToast('✅ Request accepted! The NGO has been notified.', 'var(--green-dark)');
+}
+
+function rejectRequest(requestId, donationId) {
+  const reqs = getRequests();
+  const req = reqs.find(r => r.id === requestId);
+  if (!req) return;
+  req.status = 'rejected';
+  saveRequests(reqs);
+
+  const dons = getDonations();
+  const don = dons.find(d => d.id === donationId);
+  if (don && don.status === 'requested') {
+    // Only revert to available if no other pending requests remain after this rejection... keep as requested if more exist
+    const remaining = reqs.filter(r => r.donationId === donationId && r.status === 'pending');
+    if (!remaining.length) { don.status = 'available'; saveDonations(dons); }
+  }
+
+  addNotif(req.requesterId, `❌ Your request for "${don?.title}" was not accepted this time. Keep browsing!`, 'rejected', donationId, requestId);
+  renderDashboard(getCurrentUser());
+  showToast('Request rejected.');
+}
+
+/* ══════════════════════════════════════════════════
+   DONATE MODAL
+══════════════════════════════════════════════════ */
+function openDonateModal() {
+  const user = getCurrentUser();
+  if (!user) { requireAuth('donate'); return; }
+  if (user.role === 'ngo') {
+    showToast('⚠️ NGO accounts cannot donate food. Please request food instead.');
+    return;
+  }
+  document.getElementById('donate-form').style.display = 'block';
+  document.getElementById('donate-success').style.display = 'none';
+  document.getElementById('donate-err').classList.remove('show');
+  ['df-food','df-qty','df-pickup','df-date','df-time','df-expiry'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  document.getElementById('df-notes').value = '';
+  document.getElementById('df-veg').checked = true;
+  document.getElementById('donate-box').scrollTop = 0;
+  document.getElementById('donate-overlay').classList.add('active');
+  lockScroll();
+}
+
+function closeDonate() {
+  document.getElementById('donate-overlay').classList.remove('active');
+  unlockScroll();
+}
+
+function submitDonate() {
+  const user = getCurrentUser();
+  if (!user) return;
+
+  const required = ['df-food','df-qty','df-pickup','df-date','df-time','df-expiry'];
+  document.getElementById('donate-err').classList.remove('show');
+  required.forEach(id => document.getElementById(id)?.classList.remove('input-err'));
+
+  let ok = true;
+  required.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el?.value.trim()) { el?.classList.add('input-err'); ok = false; }
+  });
+  if (!ok) { document.getElementById('donate-err').classList.add('show'); document.getElementById('donate-box').scrollTo({top:0,behavior:'smooth'}); return; }
+
+  const foodName = document.getElementById('df-food').value.trim();
+  const typeVal = document.querySelector('input[name="df-type"]:checked').value;
+  const qty = document.getElementById('df-qty').value.trim();
+  const pickup = document.getElementById('df-pickup').value.trim();
+  const dateRaw = document.getElementById('df-date').value;
+  const timeRaw = document.getElementById('df-time').value;
+  const expiryRaw = document.getElementById('df-expiry').value;
+  const notes = document.getElementById('df-notes').value.trim();
+
+  const donation = {
+    id: 'don-' + Date.now(),
+    donorId: user.id,
+    donorName: user.name,
+    donorEmail: user.email,
+    donorPhone: user.phone,
+    donorColor: user.color,
+    donorLetter: user.letter,
+    title: foodName,
+    type: typeVal,
+    qty,
+    pickup,
+    dateMade: fmtDate(dateRaw),
+    timeMade: fmtTime(timeRaw),
+    before: expiryRaw ? fmtDateTime(expiryRaw) : '',
+    notes,
+    status: 'available',
+    requestId: null,
+    isUserDonation: true,
+    timestamp: Date.now()
+  };
+
+  const dons = getDonations();
+  dons.unshift(donation);
+  saveDonations(dons);
+
+  document.getElementById('donate-form').style.display = 'none';
+  document.getElementById('donate-success').style.display = 'block';
+  document.getElementById('donate-box').scrollTo({top:0,behavior:'smooth'});
+  showToast('✅ Your food donation has been listed successfully.', 'var(--green-dark)');
+}
+
+/* ══════════════════════════════════════════════════
+   REQUEST MODAL & LISTINGS
+══════════════════════════════════════════════════ */
+const DEFAULT_LISTINGS = [
+  {id:'def-0',donorId:'demo',donorName:'Annapurna Restaurant',donorEmail:'annapurna@demo.com',donorPhone:'+91 98765 00001',donorColor:'#FF7A00',donorLetter:'A',title:'Dal Makhani & Jeera Rice',type:'veg',qty:'40 plates',pickup:'FC Road, Shivajinagar, Pune',dateMade:'Today',timeMade:'12:30 PM',before:'Today, 8:00 PM',notes:'',status:'available',timestamp:Date.now()-3600000},
+  {id:'def-1',donorId:'demo',donorName:'Green Leaf Catering',donorEmail:'green@demo.com',donorPhone:'+91 98765 00002',donorColor:'#27AE60',donorLetter:'G',title:'Paneer Butter Masala & Roti',type:'veg',qty:'25 packets',pickup:'Koregaon Park, Pune',dateMade:'Today',timeMade:'1:00 PM',before:'Today, 7:30 PM',notes:'',status:'available',timestamp:Date.now()-1800000},
+  {id:'def-2',donorId:'demo',donorName:'Bawarchi Kitchen',donorEmail:'bawarchi@demo.com',donorPhone:'+91 98765 00003',donorColor:'#E74C3C',donorLetter:'B',title:'Chicken Biryani (Special)',type:'nonveg',qty:'60 plates',pickup:'Hadapsar, Pune',dateMade:'Today',timeMade:'11:00 AM',before:'Today, 6:00 PM',notes:'',status:'available',timestamp:Date.now()-7200000},
+  {id:'def-3',donorId:'demo',donorName:'Sharma Family',donorEmail:'sharma@demo.com',donorPhone:'+91 98765 00004',donorColor:'#8E44AD',donorLetter:'S',title:'Mixed Vegetable Khichdi',type:'veg',qty:'8 kg',pickup:'Pimpri-Chinchwad, Pune',dateMade:'Today',timeMade:'10:00 AM',before:'Today, 5:30 PM',notes:'No onion, no garlic',status:'available',timestamp:Date.now()-9000000},
+  {id:'def-4',donorId:'demo',donorName:'Daily Bakehouse',donorEmail:'bakehouse@demo.com',donorPhone:'+91 98765 00005',donorColor:'#D35400',donorLetter:'D',title:'Whole Wheat Bread Loaves',type:'veg',qty:'30 loaves',pickup:'Aundh, Pune',dateMade:'Today',timeMade:'6:00 AM',before:'Tomorrow, 6:00 AM',notes:'',status:'available',timestamp:Date.now()-14400000},
+  {id:'def-5',donorId:'demo',donorName:'TechFest 2026 Event',donorEmail:'techfest@demo.com',donorPhone:'+91 98765 00006',donorColor:'#2980B9',donorLetter:'T',title:'Corporate Lunch Box Set',type:'veg',qty:'50 boxes',pickup:'Hinjewadi IT Park, Pune',dateMade:'Today',timeMade:'1:30 PM',before:'Today, 9:00 PM',notes:'',status:'available',timestamp:Date.now()-900000},
+];
+
+function getAllListings() {
+  const saved = getDonations();
+  const savedIds = saved.map(d => d.id);
+  // Merge: user donations first, then defaults not overridden
+  const defaults = DEFAULT_LISTINGS.filter(d => !savedIds.includes(d.id));
+  return [...saved, ...defaults];
+}
+
+function openRequestModal() {
+  const user = getCurrentUser();
+  if (!user) { requireAuth('request'); return; }
+  buildListings();
+  document.getElementById('request-overlay').classList.add('active');
+  lockScroll();
+}
+
+function closeRequest() {
+  document.getElementById('request-overlay').classList.remove('active');
+  unlockScroll();
+}
+
+function buildListings() {
+  const user = getCurrentUser();
+  const allListings = getAllListings();
+  const requests = getRequests();
+  const grid = document.getElementById('listings-grid');
+
+  if (!allListings.length) {
+    grid.innerHTML = `<div class="listings-empty"><span class="listings-empty-icon">🍽️</span><div class="listings-empty-title">No food donations available right now.</div><div class="listings-empty-text">Be the first to make a difference — donate surplus food!</div></div>`;
+    return;
+  }
+
+  grid.innerHTML = allListings.map(l => {
+    // Get status from actual donation data
+    const liveDon = getDonations().find(d => d.id === l.id);
+    const status = liveDon ? liveDon.status : l.status;
+
+    // Check if current user already requested this
+    const myReq = user ? requests.find(r => r.donationId === l.id && r.requesterId === user.id) : null;
+    const isOwn = user && l.donorId === user.id;
+
+    let statusBadge = '';
+    if (status === 'available') statusBadge = `<span class="listing-badge badge-fresh">🟢 Available</span>`;
+    else if (status === 'requested') statusBadge = `<span class="listing-badge" style="background:rgba(241,196,15,0.15);color:#B7950B;">⏳ Requested</span>`;
+    else if (status === 'accepted') statusBadge = `<span class="listing-badge badge-new">✅ Accepted</span>`;
+    else if (status === 'donated') statusBadge = `<span class="listing-badge" style="background:rgba(149,165,166,0.18);color:#5D6D7E;">📦 Donated</span>`;
+
+    const typeBadge = `<span class="listing-badge ${l.type === 'veg' ? 'badge-veg' : 'badge-nonveg'}">${l.type === 'veg' ? '🟢 Veg' : '🔴 Non-Veg'}</span>`;
+    const newBadge = l.isUserDonation ? `<span class="listing-badge badge-new">🆕 New</span>` : '';
+
+    let btnHTML = '';
+    if (isOwn) {
+      btnHTML = `<button class="btn-request disabled" disabled>🍱 Your Listing</button>`;
+    } else if (status === 'donated' || status === 'accepted') {
+      btnHTML = `<button class="btn-request disabled" disabled>📦 ${status === 'donated' ? 'Already Donated' : 'Accepted by NGO'}</button>`;
+    } else if (myReq) {
+      if (myReq.status === 'pending') {
+        btnHTML = `<button class="btn-request requested" disabled>⏳ Request Sent</button>`;
+      } else if (myReq.status === 'accepted') {
+        btnHTML = `<button class="btn-request" style="background:linear-gradient(135deg,#2471A3,#3498DB);cursor:default;" disabled>✅ Your Request Accepted!</button>`;
+      } else {
+        btnHTML = `<button class="btn-request" style="background:linear-gradient(135deg,#7F8C8D,#95A5A6);cursor:default;" disabled>✕ Request Rejected</button>`;
+      }
+    } else if (status === 'available') {
+      btnHTML = `<button class="btn-request" onclick="requestFood('${l.id}')">🙏 Request This Food</button>`;
+    } else {
+      btnHTML = `<button class="btn-request disabled" disabled>⏳ Not Available</button>`;
+    }
+
+    const noteRow = l.notes ? `<div class="listing-meta-row"><span>📝</span> ${l.notes}</div>` : '';
+    const beforeRow = l.before ? `<div class="listing-meta-row"><span>⏳</span> Best before: ${l.before}</div>` : '';
+
+    return `
+      <div class="listing-card${l.isUserDonation ? ' listing-card-new' : ''}" id="lcard-${l.id}">
+        <div class="listing-badge-row">${statusBadge}${typeBadge}${newBadge}</div>
+        <div class="listing-title">${l.title}</div>
+        <div class="listing-meta">
+          <div class="listing-meta-row"><span>📦</span> Quantity: <strong style="color:var(--dark);margin-left:3px;">${l.qty}</strong></div>
+          ${l.dateMade ? `<div class="listing-meta-row"><span>📅</span> Date Made: <strong style="color:var(--dark);margin-left:3px;">${l.dateMade}</strong></div>` : ''}
+          ${l.timeMade ? `<div class="listing-meta-row"><span>🕐</span> Time Made: <strong style="color:var(--dark);margin-left:3px;">${l.timeMade}</strong></div>` : ''}
+          ${beforeRow}
+          <div class="listing-meta-row"><span>📍</span> ${l.pickup}</div>
+          ${noteRow}
+        </div>
+        <div class="listing-donor">
+          <div class="listing-donor-avatar" style="background:${l.donorColor || '#FF7A00'}">${l.donorLetter || '?'}</div>
+          <div>
+            <div class="listing-donor-name">${l.donorName}</div>
+            <div class="listing-donor-type">${isOwn ? '(Your listing)' : 'Donor'}</div>
+          </div>
+        </div>
+        ${btnHTML}
+      </div>`;
+  }).join('');
+}
+
+function requestFood(donationId) {
+  const user = getCurrentUser();
+  if (!user) { requireAuth('request'); return; }
+
+  const allListings = getAllListings();
+  const listing = allListings.find(l => l.id === donationId);
+  if (!listing) return;
+
+  // Check status from live donations
+  const liveDon = getDonations().find(d => d.id === donationId);
+  const status = liveDon ? liveDon.status : listing.status;
+  if (status !== 'available') {
+    showToast('⚠️ This food is no longer available.'); return;
+  }
+
+  // Check not already requested by this user
+  const reqs = getRequests();
+  if (reqs.find(r => r.donationId === donationId && r.requesterId === user.id)) {
+    showToast('⚠️ You already sent a request for this food.'); return;
+  }
+
+  const req = {
+    id: 'req-' + Date.now(),
+    donationId,
+    requesterId: user.id,
+    requesterName: user.name,
+    requesterEmail: user.email,
+    requesterPhone: user.phone,
+    status: 'pending',
+    timestamp: Date.now()
+  };
+  reqs.push(req);
+  saveRequests(reqs);
+
+  // Update donation status in saved donations
+  const dons = getDonations();
+  const donIdx = dons.findIndex(d => d.id === donationId);
+  if (donIdx > -1) {
+    dons[donIdx].status = 'requested';
+    saveDonations(dons);
+  } else {
+    // Default listing — add it to saved donations with requested status
+    const clone = {...listing, status: 'requested'};
+    dons.unshift(clone);
+    saveDonations(dons);
+  }
+
+  // Notify donor
+  if (listing.donorId !== 'demo') {
+    addNotif(listing.donorId, `🙏 ${user.name} requested your food donation "${listing.title}". Check your dashboard to accept or reject.`, 'request', donationId, req.id);
+  }
+
+  // Refresh listing
+  buildListings();
+  updateNotifBadge();
+  showToast('✅ Food request sent successfully! Waiting for donor approval.', 'var(--green-dark)');
+}
+
+/* ══════════════════════════════════════════════════
+   REAL-TIME SYNC (storage events)
+══════════════════════════════════════════════════ */
+window.addEventListener('storage', (e) => {
+  if ([K.DONATIONS, K.REQUESTS, K.NOTIFS].includes(e.key)) {
+    // Refresh open modals
+    if (document.getElementById('request-overlay').classList.contains('active')) buildListings();
+    if (document.getElementById('dashboard-overlay').classList.contains('active')) {
+      const user = getCurrentUser();
+      if (user) renderDashboard(user);
+    }
+    updateNotifBadge();
+    if (document.getElementById('notif-panel').classList.contains('open')) renderNotifPanel();
+  }
+});
+
+// Polling fallback for same-tab detection (30s)
+setInterval(() => {
+  updateNotifBadge();
+  if (document.getElementById('notif-panel').classList.contains('open')) renderNotifPanel();
+}, 5000);
+
+/* ══════════════════════════════════════════════════
+   NAVBAR SCROLL
+══════════════════════════════════════════════════ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+/* ══════════════════════════════════════════════════
+   HAMBURGER
+══════════════════════════════════════════════════ */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobileMenu() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', closeMobileMenu));
+
+// Close notif panel on outside click
+document.addEventListener('click', e => {
+  const panel = document.getElementById('notif-panel');
+  const bell = document.getElementById('notif-bell');
+  if (panel.classList.contains('open') && !panel.contains(e.target) && e.target !== bell && !bell?.contains(e.target)) {
+    closeNotifPanel();
+  }
+});
+
+/* ══════════════════════════════════════════════════
+   SMOOTH SCROLL
+══════════════════════════════════════════════════ */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (target) { e.preventDefault(); window.scrollTo({top: target.getBoundingClientRect().top + window.scrollY - 80, behavior:'smooth'}); }
+  });
+});
+
+/* ══════════════════════════════════════════════════
+   REVEAL ON SCROLL
+══════════════════════════════════════════════════ */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const delay = parseFloat(entry.target.style.transitionDelay || 0) * 1000;
+      setTimeout(() => entry.target.classList.add('visible'), delay);
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => revealObserver.observe(el));
+
+/* ══════════════════════════════════════════════════
+   COUNTER ANIMATION
+══════════════════════════════════════════════════ */
+function animateCounter(el) {
+  const target = parseInt(el.dataset.target);
+  const start = performance.now();
+  const dur = 2000;
+  (function step(now) {
+    const p = Math.min((now - start) / dur, 1);
+    const val = Math.floor((1 - Math.pow(1-p,3)) * target);
+    el.textContent = (target >= 1000 ? val.toLocaleString('en-IN') : val) + (target < 100 ? '' : '+');
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = (target >= 1000 ? target.toLocaleString('en-IN') : target) + (target < 100 ? '' : '+');
+  })(start);
+}
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); counterObserver.unobserve(e.target); } });
+}, {threshold:0.5});
+document.querySelectorAll('.counter').forEach(c => counterObserver.observe(c));
+
+/* ══════════════════════════════════════════════════
+   CARD TILT
+══════════════════════════════════════════════════ */
+document.querySelectorAll('.how-step,.impact-card,.testimonial-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    card.style.transform = `perspective(600px) rotateY(${x*6}deg) rotateX(${-y*4}deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave', () => card.style.transform = '');
+});
+
+/* ══════════════════════════════════════════════════
+   CONTACT FORM
+══════════════════════════════════════════════════ */
+document.getElementById('contact-submit-btn').addEventListener('click', () => {
+  const fields = ['c-name','c-email','c-msg'];
+  const errEl = document.getElementById('contact-err');
+  errEl.classList.remove('show');
+  fields.forEach(id => document.getElementById(id)?.classList.remove('input-err'));
+  let ok = true;
+  fields.forEach(id => { const el = document.getElementById(id); if (!el?.value.trim()) { el?.classList.add('input-err'); ok = false; } });
+  if (!ok) { errEl.classList.add('show'); return; }
+  const btn = document.getElementById('contact-submit-btn');
+  btn.textContent = 'Sending... 🌿'; btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Message Sent! ✅';
+    btn.style.background = 'linear-gradient(135deg,#27AE60,#2ECC71)';
+    document.getElementById('contact-success').style.display = 'block';
+    ['c-name','c-email','c-msg'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+    document.getElementById('c-role').value = '';
+    setTimeout(() => { btn.textContent = 'Send Message 🚀'; btn.style.background = ''; btn.disabled = false; document.getElementById('contact-success').style.display = 'none'; }, 5000);
+  }, 1400);
+});
+
+/* ══════════════════════════════════════════════════
+   ESC KEY
+══════════════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    ['auth-overlay','donate-overlay','request-overlay','dashboard-overlay','auth-required-overlay'].forEach(id => {
+      document.getElementById(id)?.classList.remove('active');
+    });
+    unlockScroll();
+    closeNotifPanel();
+  }
+});
+
+/* ══════════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════════ */
+updateNavbar();
+</script>
+</body>
+</html>
